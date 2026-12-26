@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-26T10:50:24.178Z",
+        "reason": "Claude: false positive, type scale lives in src/style.css (h1 clamp 3-8.6rem, h2 2.2-4.9rem, body about 1-1.16rem)"
+      }
+    ]
+  }
+}

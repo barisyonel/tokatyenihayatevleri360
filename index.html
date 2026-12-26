@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Yeni Hayat Evleri, Tokat Topçam: 360 daire, 360 derece</title>
+<meta name="description" content="Tokat Topçam'da 1+1, 2+1, 3+1 ve 4+1 daireler. Dairelerin içinde 3 boyutlu gezin, kat planlarını inceleyin, bilgi alın." />
+<meta name="theme-color" content="#7A1233" />
+<link rel="icon" href="/simge.svg" type="image/svg+xml" />
+<script type="module" src="/src/main.js"></script>
+</head>
+<body class="yukleniyor">
+<a class="atla" href="#daireler">Dairelere geç</a>
+<div id="acilis" aria-hidden="true"><svg viewBox="-110 -110 220 220"></svg></div>
+
+<header class="ust">
+  <a class="logo" href="#bas" aria-label="Yeni Hayat Evleri, başa dön"><svg viewBox="-50 -50 100 100" aria-hidden="true"><use href="#amblem" x="-50" y="-50" width="100" height="100" /></svg><span>Yeni Hayat Evleri</span></a>
+  <nav id="menu" aria-label="Ana menü">
+    <div class="grup"><button aria-expanded="false" aria-controls="m-daire" data-hedef="daireler">Daireler<svg class="s" aria-hidden="true"><use href="#s-asagi"/></svg></button><div class="acilir" id="m-daire"></div></div>
+    <div class="grup"><button aria-expanded="false" aria-controls="m-blok" data-hedef="kadran">Bloklar<svg class="s" aria-hidden="true"><use href="#s-asagi"/></svg></button><div class="acilir" id="m-blok"></div></div>
+    <a href="#gorseller">Görseller</a><a href="#surec">Süreç</a><a href="#konum">Konum</a><a href="#sorular">Sorular</a>
+  </nav>
+  <a class="dugme koyu" href="#bilgi">Bilgi al</a>
+  <button class="menu-dugme" aria-expanded="false" aria-controls="menu" aria-label="Menü"><i></i><i></i></button>
+</header>
+
+<canvas id="yerleske" aria-hidden="true"></canvas>
+
+<main id="bas">
+  <section class="hikaye" aria-label="Yeni Hayat Evleri'nde bir gün">
+    <div class="sahne">
+      <div class="perde" data-a="-1" data-b="0.17" data-yer="ust">
+        <h1>360 daire,<br />360 derece.</h1>
+        <p>Tokat Topçam’da ortak bir bahçenin çevresine dizilmiş 1+1, 2+1, 3+1 ve 4+1 evler. Kapıdan girin, odadan odaya yürüyün.</p>
+        <div class="dugmeler"><a class="dugme visne" href="#daireler"><svg class="s" aria-hidden="true"><use href="#s-kapi"/></svg>Dairelerin içini gez</a><button class="dugme cam" data-blok="0"><svg class="s" aria-hidden="true"><use href="#s-bina"/></svg>Binaları incele</button></div>
+      </div>
+      <div class="perde" data-a="0.24" data-b="0.39" data-yer="sol">
+        <h2>On blok el ele.</h2>
+        <p>Bloklar bir çember kuruyor. Arabalar çemberin dışında kalıyor, içerisi yürüyenlerin.</p>
+      </div>
+      <div class="perde" data-a="0.46" data-b="0.57" data-yer="alt">
+        <h2>Ortası bahçe.</h2>
+        <p>Meydanın zemini Tokat yazmasından. Çevresinde banklar, oyun alanı ve Topçam’a yakışan yuvarlak taçlı çamlar.</p>
+      </div>
+      <div class="perde" data-a="0.63" data-b="0.755" data-yer="sag">
+        <h2>Akşam çayı balkonda.</h2>
+        <p>Her dairenin iki cephesi var: biri bahçeye, biri vadiye bakıyor.</p>
+      </div>
+      <div class="perde gece" data-a="0.8" data-b="2" data-yer="ust">
+        <h2><output id="sayac">0</output> pencere yandı.</h2>
+        <p>Her ışık bir aile. Birinin arkasında siz olabilirsiniz.</p>
+        <div class="dugmeler"><a class="dugme ayva" href="#daireler"><svg class="s" aria-hidden="true"><use href="#s-kapi"/></svg>Şimdi içeri girelim</a></div>
+      </div>
+      <div class="gunsaati" aria-hidden="true"><svg viewBox="-60 -60 120 120"></svg><span id="saat">06:40</span></div>
+    </div>
+  </section>
+
+  <section id="daireler" class="kesif" aria-label="Daire tipleri ve 3 boyutlu gezinti">
+    <div class="tuval"><canvas id="tur" tabindex="0" aria-label="Dairenin 3 boyutlu maketi. Sürükleyerek çevirin."></canvas></div>
+    <div class="tanitim">
+      <div class="tipler" role="tablist" aria-label="Daire tipi"></div>
+      <div class="bilgi-kutu" role="tabpanel" aria-live="polite">
+        <h2 id="t-slogan"></h2><p id="t-metin"></p>
+        <div class="buyuk"><strong id="t-m2"></strong><span>net kullanım<br />balkon hariç, temsili</span></div>
+        <dl class="ozet" id="t-ozet"></dl>
+        <div class="dugmeler"><button class="dugme koyu" id="gir"><svg class="s" aria-hidden="true"><use href="#s-kapi"/></svg>İçine gir</button><button class="dugme cizgi isik-dugme" aria-pressed="false"><svg class="s" aria-hidden="true"><use href="#s-isik"/></svg><span>Işıkları yak</span></button></div>
+      </div>
+      <figure class="plan"><svg id="plan" role="group" aria-label="Kat planı. Bir odaya basınca o odaya girersiniz."></svg><figcaption>Bir odaya dokunun, içine girin.</figcaption></figure>
+    </div>
+    <div class="tur-ui" hidden>
+      <div class="tur-ust"><div><strong id="tur-tip"></strong><span id="tur-yer"></span><span id="tur-oda" aria-live="polite"></span></div>
+        <div class="tur-araclar"><button class="dugme cam isik-dugme" aria-pressed="false"><svg class="s" aria-hidden="true"><use href="#s-isik"/></svg><span>Işıkları yak</span></button><button class="dugme cam" id="gezdir" aria-pressed="false"><svg class="s" aria-hidden="true"><use href="#s-yuru"/></svg><span>Beni gezdir</span></button><button class="dugme visne" id="cik"><svg class="s" aria-hidden="true"><use href="#s-kapat"/></svg><span>Turdan çık</span></button></div></div>
+      <div class="harita-mini"><svg id="mini" aria-hidden="true"></svg></div>
+      <p class="ipucu" id="ipucu"></p>
+      <div class="odalar" role="group" aria-label="Odalar"></div>
+    </div>
+  </section>
+
+  <section id="kadran" class="kadran" aria-label="Dairenin yerini seç">
+    <div class="kadran-ic">
+      <div class="kadran-bas"><h2>Bir derece çevir,<br />bir komşu değişsin.</h2><p>Çemberdeki her çizgi bir daire. Sahneyi sürükleyin ya da ayarı kaydırın, beğendiğiniz yerde durun.</p>
+        <div class="suzgec" role="group" aria-label="Tipe göre süz"></div></div>
+      <div class="kart"><div class="kart-ust"><div><p class="konum-adi"><strong id="k-blok"></strong><span id="k-kat"></span></p><p class="k-tip"><i id="k-renk"></i><span id="k-tip"></span></p></div><svg id="k-plan" aria-hidden="true"></svg></div><dl class="ozet" id="k-ozet"></dl>
+        <div class="dugmeler"><button class="dugme koyu" id="k-gez"><svg class="s" aria-hidden="true"><use href="#s-kapi"/></svg>Bu daireyi gez</button><button class="dugme cizgi" id="k-bina"><svg class="s" aria-hidden="true"><use href="#s-bina"/></svg>Binayı gör</button><button class="dugme cizgi" id="k-sor">Bu daireyi sor</button></div></div>
+      <div class="cevir"><button class="ok" id="k-geri" aria-label="Önceki daire">−</button><input id="k-aralik" type="range" min="0" max="359" step="1" value="0" aria-label="Çemberdeki daire" /><button class="ok" id="k-ileri" aria-label="Sonraki daire">+</button><output id="k-derece">1°</output></div>
+    </div>
+  </section>
+
+  <section id="gorseller" class="gorseller" aria-labelledby="gorsel-b">
+    <div class="g-bas"><h2 id="gorsel-b">Sabahtan akşama.</h2><p>Dış görünüşler sitedeki 3 boyutlu modelden alındı, salon ve mutfak yapay zekâyla hazırlandı. Hepsi temsilidir.</p></div>
+    <div class="izgara">
+      <button class="g-b" data-g="hava"><img src="/gorsel/hava-k.webp" srcset="/gorsel/hava-k.webp 960w, /gorsel/hava.webp 2000w" sizes="(max-width:900px) 100vw, 62vw" width="2000" height="1125" loading="lazy" decoding="async" alt="On bloğun çember biçiminde dizildiği yerleşkenin kuşbakışı görünüşü" /><span><b>Kuşbakışı</b> Sabah, on blok ve ortak bahçe</span></button>
+      <button class="g-d" data-g="avlu"><img src="/gorsel/avlu-k.webp" srcset="/gorsel/avlu-k.webp 960w, /gorsel/avlu.webp 2000w" sizes="(max-width:900px) 100vw, 36vw" width="2000" height="1333" loading="lazy" decoding="async" alt="Bahçedeki yuvarlak taş meydan, havuz ve arkasında iki blok" /><span><b>Meydan</b> Tokat yazmasından zemin ve havuz</span></button>
+      <button class="g-d" data-g="salon"><img src="/gorsel/salon-k.webp" srcset="/gorsel/salon-k.webp 960w, /gorsel/salon.webp 2048w" sizes="(max-width:900px) 100vw, 36vw" width="2048" height="1152" loading="lazy" decoding="async" alt="Balkona açılan, kilimli ve kitaplıklı bir salon" /><span><b>Salon</b> Akşamüstü, balkon kapısı</span></button>
+      <button class="g-b" data-g="mutfak"><img src="/gorsel/mutfak-k.webp" srcset="/gorsel/mutfak-k.webp 960w, /gorsel/mutfak.webp 2048w" sizes="(max-width:900px) 100vw, 62vw" width="2048" height="1152" loading="lazy" decoding="async" alt="Kahvaltı kurulmuş yuvarlak masasıyla bir mutfak" /><span><b>Mutfak</b> Hafta sonu kahvaltısı</span></button>
+      <button class="g-e" data-g="sokak"><img src="/gorsel/sokak-k.webp" srcset="/gorsel/sokak-k.webp 960w, /gorsel/sokak.webp 2000w" sizes="(max-width:900px) 100vw, 36vw" width="2000" height="1333" loading="lazy" decoding="async" alt="Sokaktan bakınca ahşap kaplamalı ve balkonlu bir blok" /><span><b>Sokaktan</b> Öğleye doğru, giriş cephesi</span></button>
+      <button class="g-e" data-g="cephe"><img src="/gorsel/cephe-k.webp" srcset="/gorsel/cephe-k.webp 960w, /gorsel/cephe.webp 1600w" sizes="(max-width:900px) 100vw, 36vw" width="1600" height="2000" loading="lazy" decoding="async" alt="Balkonların ve ahşap kaplamanın yakından görünüşü" /><span><b>Cephe</b> Ahşap, cam ve balkonlar</span></button>
+      <button class="g-e" data-g="aksam"><img src="/gorsel/aksam-k.webp" srcset="/gorsel/aksam-k.webp 960w, /gorsel/aksam.webp 2000w" sizes="(max-width:900px) 100vw, 36vw" width="2000" height="1333" loading="lazy" decoding="async" alt="Gün batımında pencereleri yanmaya başlayan bloklar" /><span><b>Akşam</b> İlk ışıklar yanarken</span></button>
+    </div>
+    <dialog id="buyut" aria-label="Görsel"><p></p><button class="ok g-geri" aria-label="Önceki görsel"><svg class="s" aria-hidden="true"><use href="#s-sol"/></svg></button><button class="ok g-ileri" aria-label="Sonraki görsel"><svg class="s" aria-hidden="true"><use href="#s-sag"/></svg></button><button class="ok g-kapat" aria-label="Kapat"><svg class="s" aria-hidden="true"><use href="#s-kapat"/></svg></button></dialog>
+  </section>
+
+  <section id="surec" class="surec" aria-labelledby="surec-b">
+    <h2 id="surec-b">Kooperatif, birlikte ev yaptırmaktır.</h2>
+    <p class="giris">Burada müşteri değil, ortak olursunuz. İlk mesajdan anahtara giden yol dört duraktan geçer.</p>
+    <ol>
+      <li><h3>Bize yazın</h3><p>Hangi tipi düşündüğünüzü ve size nasıl ulaşacağımızı bırakın.</p></li>
+      <li><h3>Ofiste buluşalım</h3><p>Onaylı planları, güncel ödeme koşullarını ve sözleşmeyi yüz yüze inceleyin.</p></li>
+      <li><h3>Ortak olun</h3><p>Kararınızı verdiyseniz ortaklık başvurunuz birlikte hazırlanır.</p></li>
+      <li><h3>Kapıyı açın</h3><p>İnşaat ilerledikçe haber alın, gün geldiğinde anahtarınızı teslim alın.</p></li>
+    </ol>
+  </section>
+
+  <section id="konum" class="konum" aria-labelledby="konum-b">
+    <div class="harita"><svg id="harita" role="img" aria-label="Topçam ve çevresinin haritası"></svg></div>
+    <div class="konum-yazi"><h2 id="konum-b">Yeşilırmak’ın kuzeyi, Topçam.</h2><p>Hastane, otogar, stadyum ve alışveriş merkezi ırmağın öbür yakasında. Karşıda kale.</p>
+      <ul id="yerler"></ul>
+      <address></address><a class="dugme koyu" id="yol" target="_blank" rel="noopener"><svg class="s" aria-hidden="true"><use href="#s-yol"/></svg>Yol tarifi al</a>
+      <small>Harita verisi © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> katkıcıları. Halka yaklaşık bölgeyi gösterir.</small></div>
+  </section>
+
+  <section id="sorular" class="sorular" aria-labelledby="sorular-b">
+    <h2 id="sorular-b">Merak edilenler</h2>
+    <div>
+      <details name="s" open><summary>Sitedeki 3 boyutlu daireler birebir mi?</summary><p>Hayır, temsilidir. Oda düzenini ve ölçü hissini anlatmak için hazırlandı. Kesin metrekare, plan ve malzeme bilgisi onaylı mimari projede yer alır.</p></details>
+      <details name="s"><summary>Hangi daire tipleri var?</summary><p>1+1, 2+1, 3+1 ve 4+1 olmak üzere dört tip. Toplam 360 daire planlanıyor.</p></details>
+      <details name="s"><summary>Fiyat ve ödeme planını nereden öğrenirim?</summary><p>Koşullar güncellendiği için sitede rakam yayımlamıyoruz. Bilgi formunu doldurun ya da ofise uğrayın, güncel planı yazılı olarak alın.</p></details>
+      <details name="s"><summary>Belirli bir daireyi isteyebilir miyim?</summary><p>“Daireni seç” bölümünde beğendiğiniz yeri işaretleyip bize sorabilirsiniz. Bu bir tercih bildirimidir, daire ayırma ya da tahsis anlamına gelmez.</p></details>
+    </div>
+  </section>
+
+  <section id="bilgi" class="bilgi" aria-labelledby="bilgi-b">
+    <div class="bilgi-sol"><h2 id="bilgi-b">Yeni hayat bir mesajla başlar.</h2><p>Hangi daireyi merak ettiğinizi yazın, size planıyla birlikte dönelim.</p><figure><img src="/gorsel/gece-k.webp" srcset="/gorsel/gece-k.webp 960w, /gorsel/gece.webp 2000w" sizes="(max-width:900px) 100vw, 44vw" width="2000" height="1125" loading="lazy" decoding="async" alt="Gece ışıkları yanan bloklar ve bahçe" /></figure></div>
+    <form id="form" novalidate>
+      <fieldset><legend>Daire tipi</legend><div class="secenek"></div></fieldset>
+      <label>Adınız soyadınız<input name="ad" autocomplete="name" required /></label>
+      <label>Telefonunuz<input name="tel" type="tel" inputmode="tel" autocomplete="tel" required placeholder="05xx xxx xx xx" /></label>
+      <label class="tam">Sorunuz (isteğe bağlı)<textarea name="not" rows="3"></textarea></label>
+      <p class="hata tam" role="alert" hidden></p>
+      <div class="tam alt"><button class="dugme ayva" type="submit">Mesajı hazırla</button><small>Bu form bilgilerinizi hiçbir yere kaydetmez. Mesajı siz gönderirsiniz.</small></div>
+      <div class="sonuc tam" hidden tabindex="-1"><h3>Mesajınız hazır</h3><pre></pre><div class="dugmeler"></div></div>
+    </form>
+  </section>
+</main>
+
+<aside id="bina" class="bina" role="dialog" aria-label="Blok özellikleri" hidden>
+  <div class="b-ust"><div><h2 id="b-ad"></h2></div><button class="ok" id="b-geri" aria-label="Önceki blok"><svg class="s" aria-hidden="true"><use href="#s-sol"/></svg></button><button class="ok" id="b-ileri" aria-label="Sonraki blok"><svg class="s" aria-hidden="true"><use href="#s-sag"/></svg></button><button class="ok koyu" id="b-kapat" aria-label="Yerleşkeye dön"><svg class="s" aria-hidden="true"><use href="#s-kapat"/></svg></button></div>
+  <div class="b-sekme" role="group" aria-label="Binanın bölümleri"></div>
+  <p id="b-metin" aria-live="polite"></p>
+  <div class="b-katlar" role="group" aria-label="Kat ve daire seçimi"></div>
+  <div class="b-daire bos"><div aria-live="polite"><strong id="b-daire"></strong><span id="b-olcu"></span></div><div class="dugmeler"><button class="dugme visne" id="b-gir"><svg class="s" aria-hidden="true"><use href="#s-kapi"/></svg>İçine gir</button><button class="dugme cizgi" id="b-sor">Bu daireyi sor</button></div></div>
+  <div class="b-alt"><button id="b-yuz"><svg class="s" aria-hidden="true"><use href="#s-don"/></svg><span>Öbür cephe</span></button><button id="b-gun" aria-pressed="false"><svg class="s" aria-hidden="true"><use href="#s-isik"/></svg><span>Akşamı gör</span></button><small>Temsili model</small></div>
+</aside>
+<div id="bina-ipucu" aria-hidden="true" hidden></div>
+<footer>
+  <div class="serit" aria-hidden="true"></div>
+  <div class="alt-ana">
+    <div class="alt-marka"><a class="logo" href="#bas"><svg viewBox="-50 -50 100 100" aria-hidden="true"><use href="#amblem" x="-50" y="-50" width="100" height="100" /></svg><span>Yeni Hayat Evleri</span></a><address></address><a class="dugme ayva" href="#bilgi">Bilgi al</a></div>
+    <div><h3>Dairelere girin</h3><ul id="alt-daire"></ul></div>
+    <div><h3>Bloklara bakın</h3><div class="blok-harf" id="alt-blok"></div></div>
+    <nav aria-label="Alt menü"><h3>Sayfada</h3><ul><li><a href="#kadran">Daireni seç</a></li><li><a href="#gorseller">Görseller</a></li><li><a href="#surec">Süreç</a></li><li><a href="#konum">Konum</a></li><li><a href="#sorular">Sorular</a></li></ul></nav>
+  </div>
+  <a class="ufuk" href="#bas" aria-label="Başa dön"><svg id="ufuk" viewBox="-500 -262 1000 262" aria-hidden="true"></svg><span>Başa dön</span></a>
+  <p class="alt-not">Görseller, planlar, blok düzeni ve metrekareler temsilidir, sözleşme yerine geçmez.</p>
+</footer>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="s-bina" viewBox="0 0 24 24"><path d="M5 21V4h9v17M14 9h5v12M3 21h18M8.500 8h2M8.500 12h2M8.500 16h2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="s-asagi" viewBox="0 0 24 24"><path d="M7 10l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="s-don" viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 14-5.300L20 9M20 4v5h-5M20 12a8 8 0 0 1-14 5.300L4 15M4 20v-5h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="s-kapi" viewBox="0 0 24 24"><path d="M4 21h16M6 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16M14 12v.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="s-isik" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M8.5 14.5A6 6 0 1 1 15.5 14.5c-.6.5-.9 1.2-.9 2h-5.2c0-.8-.3-1.5-.9-2Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="s-yuru" viewBox="0 0 24 24"><path d="M7 20c4 0 1-6 5-7s6-2 5-5M7 20h.01M17 4.5a2 2 0 1 1-.01 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="s-kapat" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="s-yol" viewBox="0 0 24 24"><path d="M12 21s-7-5.6-7-11a7 7 0 0 1 14 0c0 5.400-7 11-7 11ZM12 12.500a2.500 2.500 0 1 0 0-5 2.500 2.500 0 0 0 0 5Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="s-sol" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="s-sag" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="amblem" viewBox="-50 -50 100 100" overflow="visible"><g id="amblem-y"></g><path d="M-17 24V-3a17 17 0 0 1 34 0V24Z" fill="currentColor"/><circle cx="9.5" cy="6" r="2.4" fill="var(--amblem-ic,#fff)"/></symbol>
+</defs></svg>
+</body></html>
